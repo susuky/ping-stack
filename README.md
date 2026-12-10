@@ -43,7 +43,7 @@ flowchart TD
     J -- 是 --> F["已授權的建置、部署、保存與交付"]
 ```
 
-[完整架構與設計說明](docs/architecture.md) · [核心 Skill](.agents/skills/ping-stack/SKILL.md) · [執行環境與接續](.agents/skills/ping-stack/references/runtime.md)
+[完整架構與設計說明](docs/architecture.md) · [核心 Skill](ping-stack/SKILL.md) · [執行環境與接續](ping-stack/references/runtime.md)
 
 ## 使用
 
@@ -65,7 +65,7 @@ WebCodex：從已授權專案或技能清單讀取主檔，依任務載入參考
 git clone https://github.com/susuky/ping-stack.git
 cd ping-stack
 mkdir -p ~/.agents/skills
-ln -s "$PWD/.agents/skills/ping-stack" ~/.agents/skills/ping-stack
+ln -s "$PWD/ping-stack" ~/.agents/skills/ping-stack
 ```
 
 ### Windows (PowerShell)
@@ -73,15 +73,15 @@ ln -s "$PWD/.agents/skills/ping-stack" ~/.agents/skills/ping-stack
 ```powershell
 git clone https://github.com/susuky/ping-stack.git
 Set-Location ping-stack
-$source = (Resolve-Path '.agents/skills/ping-stack').Path
+$source = (Resolve-Path 'ping-stack').Path
 $skills = Join-Path $HOME '.agents/skills'
 New-Item -ItemType Directory -Path $skills -Force | Out-Null
 New-Item -ItemType Junction -Path (Join-Path $skills 'ping-stack') -Target $source
 ```
 
-上述安裝假設目標 `ping-stack` 入口尚不存在。若已安裝至同一份 repo，只要在 repo 執行 `git pull --ff-only`，連結即指向更新內容。既有其他安裝應先確認來源再處理。
+技能原始碼位於 repo 的 ping-stack/；.agents 是 Codex 使用者端的安裝位置。上述安裝假設目標 `ping-stack` 入口尚不存在。若已安裝至同一份 repo 的 ping-stack/，只要在 repo 執行 `git pull --ff-only`，連結即指向更新內容。從舊版升級時，先將原本的使用者技能連結改指向 repo 的 ping-stack/。既有其他安裝應先確認來源再處理。
 
-新對話中確認宿主能找到 `ping-stack`，並讀取主檔與任一參考文件。WebCodex 的專案技能探索與 Codex 的使用者技能目錄依各自宿主運作。
+新對話中確認宿主能找到 `ping-stack`，並讀取主檔與任一參考文件。WebCodex 可直接讀取 repo 的 ping-stack/SKILL.md，或使用宿主的技能安裝功能。Codex 透過使用者技能目錄探索。
 
 ## 目錄
 
@@ -90,7 +90,7 @@ ping-stack/
 ├── README.md
 ├── docs/
 │   └── architecture.md
-└── .agents/skills/ping-stack/
+└── ping-stack/
     ├── SKILL.md
     ├── LICENSE
     ├── agents/openai.yaml
@@ -103,4 +103,4 @@ ping-stack/
 
 ## 來源與授權
 
-工程方法參考 Lauren Tan（poteto）的 pstack；保留[上游 MIT 授權](.agents/skills/ping-stack/LICENSE)及[來源對照](.agents/skills/ping-stack/references/sources.md)。本 repo 為個人私有版本。
+工程方法參考 Lauren Tan（poteto）的 pstack；保留[上游 MIT 授權](ping-stack/LICENSE)及[來源對照](ping-stack/references/sources.md)。本 repo 為個人私有版本。

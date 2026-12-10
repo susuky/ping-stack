@@ -96,8 +96,8 @@ flowchart LR
 
 - ll1 負責 Linux 工作環境、專案實作、研究及其允許的工具；Windows 負責 Windows 專案、桌面與瀏覽器等允許的工具。
 - 主代理依已註冊專案與現場工具 schema 建立或沿用任務。持續工作保留原 task、job、process ID 與輸出位置；用觀察工具讀取實際狀態，不為取得輸出重啟既有工作。
-- 使用各平台原生 shell 及工作目錄，子代理使用宿主提供的能力。WebCodex 能力與 Codex 使用者技能探索分開；詳細方法見 [runtime.md](../.agents/skills/ping-stack/references/runtime.md)。
-- 維護一份 Git repo，Linux 使用 symlink、Windows 使用 junction 指向 repo 的技能目錄。技能主檔相同，參考檔採相對路徑；更新以普通 Git 操作完成。
+- 使用各平台原生 shell 及工作目錄，子代理使用宿主提供的能力。WebCodex 能力與 Codex 使用者技能探索分開；詳細方法見 [runtime.md](../ping-stack/references/runtime.md)。
+- 維護一份 Git repo，Linux 使用 symlink、Windows 使用 junction 指向 repo 的 ping-stack/ 技能目錄。技能主檔相同，參考檔採相對路徑；更新以普通 Git 操作完成。
 
 ## 7. 與 pstack 的關係及取捨
 
