@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ping Stack"
+  short_description: "持續完成工程與研究，整合平行代理、獨立審查與實際驗收"
+  default_prompt: "使用 $ping-stack 完成這項工作，主動分工、實際驗收並修正發現的問題後交付。"
