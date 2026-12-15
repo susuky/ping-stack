@@ -6,7 +6,7 @@
 
 | 能力 | 對應方式 |
 | --- | --- |
-| 原始碼與命令 | 當前 workspace、WebCodex ll1／Windows 的檔案與執行工具 |
+| 原始碼與命令 | 當前 workspace、WebCodex Linux／Windows 的檔案與執行工具 |
 | 平行代理與獨立審查 | ChatGPT collaboration 工具，或宿主原生的新上下文代理 |
 | 介面操作 | 現場可用的瀏覽器控制、Playwright、手機／桌面工具 |
 | 持續工作狀態 | WebCodex task／job／process、宿主程序或既有任務紀錄 |
@@ -24,7 +24,7 @@
 
 ## WebCodex
 
-ll1 與 Windows 採相同任務語意；工具 namespace 依現場載入。
+Linux 與 Windows 採相同任務語意；工具 namespace 依現場載入。
 
 1. 新工作先 `projects_list`，以確切 project 建立 `work_on_project` 任務。原任務接續則讀 `task_get`；未知 ID 時先 `task_list`。
 2. 每個使用者發起且持續工作的回合，依工具指示顯示一次 `task_present`。使用者明確要求跨對話接手才 `task_takeover`。
