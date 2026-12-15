@@ -2,7 +2,7 @@
 
 ## 1. 設計目標
 
-Ping Stack 的最佳化單位是一次完整委託：從理解目標到交付可以直接使用的成果。對 Ping 的 ChatGPT Pro 工作設定，主要成本是提前停止、使用者必須再次發訊息、重新解釋需求及返工。因此子代理按工作價值並行，繼承主代理設定；不引入額度或模型路由。
+Ping Stack 的最佳化單位是一次完整委託：從理解目標到交付可以直接使用的成果。主要成本是提前停止、使用者必須再次發訊息、重新解釋需求及返工。因此子代理按工作價值並行，繼承主代理設定；不引入額度或模型路由。
 
 以原始需求、可觀察的完成條件與業務來源作為共同基準。簡單任務走最短路徑，複雜任務採證據驅動的實作與審查循環。
 
@@ -27,7 +27,7 @@ flowchart LR
     end
     CORE -. 工作協議 .-> MAIN
     subgraph Environments["工作環境"]
-        TOOLS --> LL["WebCodex ll1"]
+        TOOLS --> LL["WebCodex Linux"]
         TOOLS --> WIN["WebCodex Windows"]
         TOOLS --> LOCAL["Codex / 本機工具"]
     end
@@ -42,7 +42,7 @@ flowchart LR
 | 需求 | 明確目標、業務約束與完成條件 | 使用者當前要求與專案資料 |
 | 方法 | 共用工程協議、按需載入方法 | SKILL.md 與四份 references |
 | 執行 | 分工、實作、整合、裁定 | ChatGPT / Codex 原生代理與工具 |
-| 環境 | 讀寫程式、執行命令、觀察成品 | ll1、Windows、本機工具 |
+| 環境 | 讀寫程式、執行命令、觀察成品 | Linux、Windows、本機工具 |
 | 驗收 | 實際操作、獨立審查與修正 | 宿主提供的測試和審查能力 |
 | 接續 | 保留任務識別與可觀察執行狀態 | 既有 task / job / process 與 Git |
 
@@ -94,7 +94,7 @@ flowchart LR
 
 ## 6. WebCodex 與跨平台
 
-- ll1 負責 Linux 工作環境、專案實作、研究及其允許的工具；Windows 負責 Windows 專案、桌面與瀏覽器等允許的工具。
+- Linux 負責 Linux 工作環境、專案實作、研究及其允許的工具；Windows 負責 Windows 專案、桌面與瀏覽器等允許的工具。
 - 主代理依已註冊專案與現場工具 schema 建立或沿用任務。持續工作保留原 task、job、process ID 與輸出位置；用觀察工具讀取實際狀態，不為取得輸出重啟既有工作。
 - 使用各平台原生 shell 及工作目錄，子代理使用宿主提供的能力。WebCodex 能力與 Codex 使用者技能探索分開；詳細方法見 [runtime.md](../ping-stack/references/runtime.md)。
 - 維護一份 Git repo，Linux 使用 symlink、Windows 使用 junction 指向 repo 的 ping-stack/ 技能目錄。技能主檔相同，參考檔採相對路徑；更新以普通 Git 操作完成。
