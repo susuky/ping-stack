@@ -1,6 +1,6 @@
 # 來源與維護
 
-本 skill 依使用者的 ChatGPT Pro、Codex 與 WebCodex 工作方式改寫。核心設計參考 Lauren Tan（poteto）的 [pstack 官方來源](https://github.com/cursor/plugins/tree/main/pstack)，於 2026-12-10 讀取原始檔。
+本 skill 針對 ChatGPT、Codex 與 WebCodex 的工程及研究工作改寫。核心設計參考 Lauren Tan（poteto）的 [pstack 官方來源](https://github.com/cursor/plugins/tree/main/pstack)，於 2026-12-10 讀取原始檔。
 
 | 本 skill 機制 | 上游來源 |
 | --- | --- |
