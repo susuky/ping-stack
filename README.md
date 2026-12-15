@@ -2,8 +2,6 @@
 
 一次委託，完整交付。Ping Stack 是一套給 ChatGPT、Codex 與 WebCodex 使用的 Agent Engineering Skill，源自 [pstack](https://github.com/cursor/plugins/tree/main/pstack) 的工程方法，針對平行開發、獨立審查、實際驗收及研究工作重新設計。
 
-> Private repository — 包含個人工作流程與 WebCodex 整合細節。
-
 ## 核心設計
 
 - **完成導向**：以原始需求、後續修正、實際驗收與可用成果決定何時交付。
@@ -16,7 +14,7 @@
 
 ```mermaid
 flowchart TD
-    U["Ping：原始需求與完成條件"] --> H["ChatGPT / Codex 主代理"]
+    U["使用者：原始需求與完成條件"] --> H["ChatGPT / Codex 主代理"]
     S["Ping Stack · SKILL.md"] --> H
     S --> V["Verification"]
     S --> E["Experiments"]
@@ -28,7 +26,7 @@ flowchart TD
     H --> P["獨立實作 / 研究子代理"]
     H --> T["原生工具"]
     P --> T
-    T --> L["WebCodex ll1"]
+    T --> L["WebCodex Linux"]
     T --> W["WebCodex Windows"]
     T --> N["本機工具 / Codex"]
     L --> A["專案與實際成果"]
@@ -57,7 +55,7 @@ WebCodex：從已授權專案或技能清單讀取主檔，依任務載入參考
 
 ## 安裝
 
-使用已授權的 GitHub 帳號複製此 Private repo。
+複製公開 repo。
 
 ### Linux
 
@@ -103,4 +101,4 @@ ping-stack/
 
 ## 來源與授權
 
-工程方法參考 Lauren Tan（poteto）的 pstack；保留[上游 MIT 授權](ping-stack/LICENSE)及[來源對照](ping-stack/references/sources.md)。本 repo 為個人私有版本。
+工程方法參考 Lauren Tan（poteto）的 pstack；保留[上游 MIT 授權](ping-stack/LICENSE)及[來源對照](ping-stack/references/sources.md)。本專案採 MIT 授權。
